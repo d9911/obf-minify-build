@@ -64,7 +64,7 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "eslint": "^10.7.0",
-    "glob": "^13.0.6",
+    "glob": "^14.0.6",
     "globals": "^17.7.0",
     "htmlhint": "^1.9.2",
     "onchange": "^7.1.0",
