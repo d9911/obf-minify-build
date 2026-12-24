@@ -1,0 +1,26 @@
+/* Violet is work to do, blue is finished work. */
+:root {
+  --ground: #f3f6fc;
+  --ink: #182132;
+  --soft: #46536b;
+  --line: #c3cee0;
+  --open: #ecd6f1;
+  --open-strong: #8b3b9b;
+  --done: #c6e2fb;
+  --done-strong: #14609f;
+
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #182132;
+    --ink: #eef3fb;
+    --soft: #b4c1d6;
+    --line: #3d4c66;
+    --open: #46294f;
+    --open-strong: #dfa6ea;
+    --done: #17446b;
+    --done-strong: #90caf9;
+  }
+}

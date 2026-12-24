@@ -44,10 +44,7 @@ test('packed package installs and works in an empty consumer project', async t =
   assert.deepEqual(packedPaths.filter(file => /^README/i.test(file)), ['README.md']);
   assert.ok(packedPaths.includes('CHANGELOG.md'));
   assert.ok(packedPaths.includes('LICENSE'));
-  assert.ok(packedPaths.includes('docs/API.md'));
-  assert.ok(packedPaths.includes('docs/EXAMPLES.md'));
-  assert.ok(packedPaths.includes('docs/TESTING.md'));
-  assert.ok(packedPaths.includes('docs/TROUBLESHOOTING.md'));
+  assert.ok(packedPaths.includes('docs/GUIDE.md'));
   assert.ok(packedPaths.includes('lib/index.js'));
   assert.ok(packedPaths.includes('bin/cli.js'));
   assert.ok(packedPaths.includes('obfuscator.json'));

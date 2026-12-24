@@ -1,12 +1,16 @@
 {
   "name": "obf-minify-build",
-  "version": "0.0.5",
+  "version": "0.0.6",
   "description": "Zero-runtime-dependency static frontend builds with optional TypeScript, minification, inlining, and hashed assets.",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
-    ".": "./lib/index.js"
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    }
   },
+  "types": "lib/index.d.ts",
   "bin": {
     "obf-minify-build": "bin/cli.js"
   },
@@ -42,10 +46,7 @@
     "README.md",
     "CHANGELOG.md",
     "LICENSE",
-    "docs/API.md",
-    "docs/EXAMPLES.md",
-    "docs/TESTING.md",
-    "docs/TROUBLESHOOTING.md",
+    "docs/GUIDE.md",
     "lib/",
     "bin/",
     "config.mk",
@@ -77,11 +78,12 @@
   "scripts": {
     "build": "node tools/build-site.mjs",
     "dev": "onchange 'src/**/*' 'lib/transform/**/*' -- npm run build",
+    "example": "node bin/cli.js --src examples/task-list/src --out dist --serve",
     "test": "node --test test/*.test.js",
     "test:cli": "node --test test/cli.test.js",
     "test:e2e": "node --test test/e2e/spa.test.js",
     "test:package": "node --test test/package.test.js",
-    "lint": "eslint bin lib test src tools .github/scripts && stylelint \"src/**/*.css\" && htmlhint src/index.html"
+    "lint": "eslint bin lib test src tools .github/scripts && stylelint \"{src,examples}/**/*.css\" && htmlhint src/index.html examples"
   },
   "engines": {
     "node": ">=18"

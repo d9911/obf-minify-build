@@ -1,6 +1,7 @@
 {
   "extends": "stylelint-config-standard",
   "rules": {
+    "import-notation": null,
     "media-feature-range-notation": null,
     "no-descending-specificity": null,
     "property-no-vendor-prefix": null,

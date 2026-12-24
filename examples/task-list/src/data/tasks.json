@@ -1,0 +1,7 @@
+[
+  { "id": 1, "title": "Give every page its own title", "done": true },
+  { "id": 2, "title": "Open the site on a phone", "done": true },
+  { "id": 3, "title": "Click every link", "done": false },
+  { "id": 4, "title": "Add text descriptions to images", "done": false },
+  { "id": 5, "title": "Compress the code", "done": false }
+]

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Launch checklist</title>
+    <meta name="description" content="An example site built with obf-minify-build.">
+    <link rel="icon" type="image/svg+xml" href="./assets/logo.svg">
+    <link rel="stylesheet" href="./css/app.css">
+    <script type="module" src="./ts/app.js"></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="intro">
+        <img src="./assets/logo.svg" width="56" height="56" alt="" data-testid="logo">
+        <h1>Launch checklist</h1>
+        <p>What to do before a small site goes online. Tick a task, or add your own: the list stays in this browser.</p>
+      </header>
+
+      <section class="progress" aria-label="Progress">
+        <p class="progress__text" data-testid="progress" role="status"></p>
+        <div class="progress__track"><div class="progress__done" data-role="bar"></div></div>
+      </section>
+
+      <form class="new-task" data-testid="new-task">
+        <label for="title">New task</label>
+        <input id="title" name="title" data-testid="title" required maxlength="80" autocomplete="off" placeholder="Check the contact form">
+        <button type="submit" data-testid="add">Add</button>
+      </form>
+
+      <fieldset class="filter" data-role="filter">
+        <legend>Show</legend>
+        <label><input type="radio" name="filter" value="all" checked><span>All</span></label>
+        <label><input type="radio" name="filter" value="open"><span>To do</span></label>
+        <label><input type="radio" name="filter" value="done"><span>Done</span></label>
+      </fieldset>
+
+      <ul class="tasks" data-testid="tasks"></ul>
+      <p class="empty" data-testid="empty" hidden>Nothing here.</p>
+      <section class="ready" data-testid="ready" aria-live="polite"></section>
+    </main>
+
+    <footer class="page footer">
+      <!-- This comment is only in the source: the build removes it. -->
+      <p>Built with <a href="https://d9911.github.io/obf-minify-build/">obf-minify-build</a>. Open the page source to see the result.</p>
+    </footer>
+  </body>
+</html>

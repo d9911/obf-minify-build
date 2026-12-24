@@ -116,12 +116,9 @@
           <div><dt data-i18n="can0_h">Compresses</dt><dd data-i18n="can0">Removes comments and spaces from HTML, CSS and JavaScript, including code inside the page</dd></div>
           <div><dt data-i18n="can1_h">Hashes and links</dt><dd data-i18n="can1"><code>app.js</code> becomes <code>app.90dc6c31.js</code>, and links in HTML, CSS, imports and the web manifest follow</dd></div>
           <div><dt data-i18n="can2_h">Honest cache</dt><dd data-i18n="can2">When a file changes, the files that refer to it get new names too, so browsers never mix versions</dd></div>
-          <div><dt data-i18n="can3_h">Light obfuscation</dt><dd data-i18n="can3">Encodes strings and shortens local names</dd></div>
+          <div><dt data-i18n="can9_h">Local preview</dt><dd data-i18n="can9"><code>--serve</code> shows the finished site at a local address and builds it again when you change a file</dd></div>
           <div><dt data-i18n="can4_h">TypeScript</dt><dd data-i18n="can4">Compiles <code>.ts</code> files if TypeScript is installed in your project</dd></div>
-          <div><dt data-i18n="can5_h">One file</dt><dd data-i18n="can5">Puts CSS and JavaScript inside the HTML when you ask for it</dd></div>
           <div><dt data-i18n="can6_h">Careful</dt><dd data-i18n="can6">Code it cannot read safely stays as it was, and you see a warning</dd></div>
-          <div><dt data-i18n="can7_h">No dependencies</dt><dd data-i18n="can7">Installs one package that needs only Node.js</dd></div>
-          <div><dt data-i18n="can8_h">Command and API</dt><dd data-i18n="can8">Works from the terminal, npm scripts and your own code</dd></div>
         </dl>
       </section>
 
@@ -151,15 +148,18 @@
           <tbody>
             <tr><th scope="row"><code>--src &lt;dir&gt;</code></th><td data-i18n="opt0">Folder with the source files, <code>src</code> by default</td></tr>
             <tr><th scope="row"><code>--out &lt;dir&gt;</code></th><td data-i18n="opt1">Folder for the result, <code>build</code> by default; <b>it is deleted and created again on every build</b></td></tr>
-            <tr><th scope="row"><code>--inline-css</code></th><td data-i18n="opt2">Put local styles inside the HTML</td></tr>
-            <tr><th scope="row"><code>--inline-js</code></th><td data-i18n="opt3">Put local scripts inside the HTML</td></tr>
-            <tr><th scope="row"><code>--inline-all</code></th><td data-i18n="opt4">Both at once</td></tr>
-            <tr><th scope="row"><code>--generate-index</code></th><td data-i18n="opt5">Create a simple <code>index.html</code> if there is no HTML</td></tr>
-            <tr><th scope="row"><code>--no-hash</code></th><td data-i18n="opt6">Keep all file names; needed for sites with a service worker</td></tr>
-            <tr><th scope="row"><code>--no-hash-for &lt;list&gt;</code></th><td data-i18n="opt7">Keep the names of files whose path contains one of the words, for example <code>sw.js,img/</code></td></tr>
-            <tr><th scope="row"><code>--skip-obfuscation</code></th><td data-i18n="opt8">Only compress JavaScript, without encoding and renaming</td></tr>
-            <tr><th scope="row"><code>--skip-obfuscation-for &lt;list&gt;</code></th><td data-i18n="opt9">The same for files whose path contains one of the words, for example <code>vendor,jquery</code></td></tr>
-            <tr><th scope="row"><code>--version, --help</code></th><td data-i18n="opt10">Version and help</td></tr>
+            <tr><th scope="row"><code>--watch</code></th><td data-i18n="opt2">Build again after every change</td></tr>
+            <tr><th scope="row"><code>--serve</code></th><td data-i18n="opt3">Show the finished site in the browser and build again after every change</td></tr>
+            <tr><th scope="row"><code>--port &lt;number&gt;</code></th><td data-i18n="opt4">Port for <code>--serve</code>, <code>8080</code> by default</td></tr>
+            <tr><th scope="row"><code>--inline-css</code></th><td data-i18n="opt5">Put local styles inside the HTML</td></tr>
+            <tr><th scope="row"><code>--inline-js</code></th><td data-i18n="opt6">Put local scripts inside the HTML</td></tr>
+            <tr><th scope="row"><code>--inline-all</code></th><td data-i18n="opt7">Both at once</td></tr>
+            <tr><th scope="row"><code>--generate-index</code></th><td data-i18n="opt8">Create a simple <code>index.html</code> if there is no HTML</td></tr>
+            <tr><th scope="row"><code>--no-hash</code></th><td data-i18n="opt9">Keep all file names; needed for sites with a service worker</td></tr>
+            <tr><th scope="row"><code>--no-hash-for &lt;list&gt;</code></th><td data-i18n="opt10">Keep the names of files whose path contains one of the words, for example <code>sw.js,img/</code></td></tr>
+            <tr><th scope="row"><code>--skip-obfuscation</code></th><td data-i18n="opt11">Only compress JavaScript, without encoding and renaming</td></tr>
+            <tr><th scope="row"><code>--skip-obfuscation-for &lt;list&gt;</code></th><td data-i18n="opt12">The same for files whose path contains one of the words, for example <code>vendor,jquery</code></td></tr>
+            <tr><th scope="row"><code>--version, --help</code></th><td data-i18n="opt13">Version and help</td></tr>
           </tbody>
         </table>
       </section>
@@ -177,8 +177,7 @@
 
     <footer class="footer">
       <ul>
-        <li><a href="https://github.com/d9911/obf-minify-build/blob/main/docs/API.md">API</a></li>
-        <li><a href="https://github.com/d9911/obf-minify-build/blob/main/docs/EXAMPLES.md" data-i18n="examples">Examples</a></li>
+        <li><a href="https://github.com/d9911/obf-minify-build/blob/main/docs/GUIDE.md" data-i18n="guide">Guide</a></li>
         <li><a href="https://github.com/d9911/obf-minify-build/blob/main/CHANGELOG.md" data-i18n="changes">Changelog</a></li>
         <li><a href="https://github.com/d9911/obf-minify-build/issues" data-i18n="report">Report a problem</a></li>
       </ul>
@@ -186,7 +185,7 @@
         <p data-design-status role="status"></p>
         <img src="assets/favicon.svg" width="30" height="30" alt="" draggable="false" data-design-spot>
       </div>
-      <p>© 2024–<span data-current-year>2026</span> <a href="https://d9911.org/" rel="author">Denis Gutsuliak</a>, <a href="https://github.com/d9911/obf-minify-build/blob/main/LICENSE">GNU GPL v3</a></p>
+      <p>© 2024–<span data-current-year>2026</span> <a href="https://d9911.org/" rel="author">Denis Gutsuliak</a>, <a href="https://github.com/d9911/obf-minify-build/blob/main/LICENSE">GNU GPL v3</a><br><span data-i18n="fonts">Fonts</span>: <a href="https://github.com/d9911/obf-minify-build/blob/main/src/fonts/onest-LICENSE.txt">Onest</a>, <a href="https://github.com/d9911/obf-minify-build/blob/main/src/fonts/jetbrains-mono-LICENSE.txt">JetBrains Mono</a>, SIL OFL 1.1</p>
     </footer>
   </body>
 </html>

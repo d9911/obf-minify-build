@@ -1,15 +1,22 @@
 name: Release
 
+# A tag such as v0.0.6 makes a GitHub release and publishes the same archive
+# to npm and to GitHub Packages. No tokens are stored: npm trusts this workflow
+# (npmjs.com → package settings → Trusted Publisher), GitHub gives its own token.
+# A failed job can be run again: a version that is already published is skipped.
 on:
   push:
     tags: ['v*']
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   release:
+    name: GitHub release
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -34,3 +41,59 @@ jobs:
         run: >-
           gh release create "$GITHUB_REF_NAME" "$RUNNER_TEMP"/release/*
           --verify-tag --title "$GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md"
+
+  npm:
+    name: npm
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Download the archive of the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --pattern '*.tgz'
+      - name: Publish
+        run: |
+          if npm view "obf-minify-build@${GITHUB_REF_NAME#v}" version 2>/dev/null | grep -q .; then
+            echo "This version is already on npm"
+            exit 0
+          fi
+          # Trusted publishing needs npm 11.5.1 or newer.
+          npx --yes npm@11 publish ./*.tgz --tag latest
+
+  github-packages:
+    name: GitHub Packages
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      NODE_AUTH_TOKEN: ${{ github.token }}
+      REGISTRY: https://npm.pkg.github.com
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://npm.pkg.github.com
+      - name: Download the archive of the release
+        run: |
+          gh release download "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --pattern '*.tgz'
+          tar -xzf ./*.tgz
+      - name: Publish under the name of the repository
+        working-directory: package
+        run: |
+          # GitHub Packages accepts only names with the owner, such as @d9911/obf-minify-build.
+          name="@${GITHUB_REPOSITORY,,}"
+          if npm view "$name@${GITHUB_REF_NAME#v}" version --registry "$REGISTRY" 2>/dev/null | grep -q .; then
+            echo "This version is already in GitHub Packages"
+            exit 0
+          fi
+          npm pkg set name="$name"
+          npm publish --tag latest --registry "$REGISTRY"

@@ -25,7 +25,7 @@ async function listFiles(root, directory = root) {
 }
 
 test('packed package builds and runs a real TypeScript SPA', { timeout: 120_000 }, async t => {
-  const fixture = path.join(projectRoot, 'test', 'fixtures', 'real-world-app');
+  const fixture = path.join(projectRoot, 'examples', 'task-list');
   const consumer = await createPackedConsumer(t, fixture, {
     installTypeScript: true,
   });
@@ -42,7 +42,7 @@ test('packed package builds and runs a real TypeScript SPA', { timeout: 120_000 
   const files = await listFiles(outputDirectory);
   assert.ok(files.some(file => /^ts\/app\.[a-f0-9]{8}\.js$/.test(file)));
   assert.ok(files.some(file => /^ts\/store\.[a-f0-9]{8}\.js$/.test(file)));
-  assert.ok(files.some(file => /^ts\/feature\.[a-f0-9]{8}\.js$/.test(file)));
+  assert.ok(files.some(file => /^ts\/ready\.[a-f0-9]{8}\.js$/.test(file)));
   assert.ok(files.some(file => /^css\/app\.[a-f0-9]{8}\.css$/.test(file)));
   assert.ok(files.some(file => /^css\/theme\.[a-f0-9]{8}\.css$/.test(file)));
   assert.ok(files.some(file => /^assets\/grid\.[a-f0-9]{8}\.svg$/.test(file)));
@@ -55,7 +55,7 @@ test('packed package builds and runs a real TypeScript SPA', { timeout: 120_000 
     const content = await readFile(path.join(outputDirectory, file), 'utf8');
     assert.doesNotMatch(
       content,
-      /(?:\.\/)?(?:app|store|feature|theme)\.(?:js|css)|grid\.svg|logo\.svg/,
+      /(?:\.\/)?(?:app|store|ready|theme)\.(?:js|css)|grid\.svg|logo\.svg/,
       `Unhashed local reference remains in ${file}`,
     );
   }
@@ -77,48 +77,39 @@ test('packed package builds and runs a real TypeScript SPA', { timeout: 120_000 
   });
 
   await page.goto(origin, { waitUntil: 'networkidle' });
-  await page.getByTestId('feature').waitFor();
-  assert.equal(
-    await page.getByTestId('feature').textContent(),
-    'Dynamic feature loaded',
-  );
-  assert.deepEqual(
-    await page.getByTestId('tasks').locator('li').allTextContents(),
-    ['Install packed package', 'Build TypeScript SPA'],
-  );
+  const progress = page.getByTestId('progress');
+  const boxes = page.getByTestId('tasks').getByRole('checkbox');
+  assert.equal(await progress.textContent(), '2 of 5 done');
 
-  await page.getByTestId('increment').click();
-  assert.equal(await page.getByTestId('count').textContent(), '1');
-  await page.getByTestId('name').fill('Packed consumer');
-  await page.getByTestId('save').click();
-  assert.equal(
-    await page.getByTestId('saved-name').textContent(),
-    'Packed consumer',
+  await page.getByTestId('title').fill('Write to the first visitors');
+  await page.getByTestId('add').click();
+  assert.equal(await progress.textContent(), '2 of 6 done');
+
+  await page.getByRole('button', { name: 'Delete: Click every link' }).click();
+  await page.getByRole('radio', { name: 'To do' }).check();
+  assert.deepEqual(
+    await page.getByTestId('tasks').locator('span').allTextContents(),
+    ['Add text descriptions to images', 'Compress the code', 'Write to the first visitors'],
   );
 
   await page.reload({ waitUntil: 'networkidle' });
-  assert.equal(await page.getByTestId('count').textContent(), '1');
-  assert.equal(
-    await page.getByTestId('saved-name').textContent(),
-    'Packed consumer',
-  );
+  assert.equal(await progress.textContent(), '2 of 5 done');
+  for (let index = 0; index < await boxes.count(); index += 1) {
+    await boxes.nth(index).check();
+  }
+  // This block comes from a module that is loaded on demand.
+  await page.getByTestId('ready').getByText('Everything is ready').waitFor();
   assert.equal(
     await page.getByTestId('logo').evaluate(image => image.naturalWidth > 0),
     true,
   );
-  assert.equal(
-    await page.getByTestId('increment').evaluate(
-      button => button.ownerDocument.defaultView.getComputedStyle(button).color,
-    ),
-    'rgb(31, 95, 191)',
-  );
   assert.match(
-    await page.locator('.app').evaluate(
+    await page.locator('.task--done').first().evaluate(
       element => (
         element.ownerDocument.defaultView.getComputedStyle(element).backgroundImage
       ),
     ),
-    /grid\.[a-f0-9]{8}\.svg#grid/,
+    /grid\.[a-f0-9]{8}\.svg#dots/,
   );
   assert.deepEqual(failures, []);
 });

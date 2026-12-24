@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { rewriteCssReferences } from '../lib/references/css.js';
+import { rewriteHtmlReferences } from '../lib/references/html.js';
 import {
-  createManifest,
   findPlainPaths,
-  rewriteCssReferences,
-  rewriteHtmlReferences,
-  rewriteJsonReferences,
   rewriteJavaScriptReferences,
-} from '../lib/build/references.js';
+} from '../lib/references/javascript.js';
+import { rewriteJsonReferences } from '../lib/references/json.js';
+import { createManifest } from '../lib/references/manifest.js';
 
 const manifest = {
   'js/store.js': 'js/store.11111111.js',
