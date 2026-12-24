@@ -49,7 +49,9 @@ an ephemeral loopback port.
 ## Runtime matrix
 
 `.github/workflows/check.yml` runs the tests on every push: Node.js 18, 20, 22,
-and 24 on Ubuntu, and Node.js 22 on Windows and macOS. The linters and the
+and 24 on Ubuntu, and Node.js 22 on Windows. `check-macos.yml` runs the same tests
+on macOS once a month and by hand: free macOS runners can be unavailable for a
+long time, and that must not block a push. The linters and the
 browser test run on Ubuntu. Do not call an environment verified before its job
 has passed.
 
@@ -66,7 +68,9 @@ has passed.
 The sites: ColorFlow, Dice, DigitRoller, IconForge, KeyChameleon, MarkMirror,
 and TextAnalyzer.
 
-Windows and macOS were not checked locally for this version.
+GitHub Actions passed the same tests on Windows (Node.js 22) and on Ubuntu
+(Node.js 18, 20, 22, and 24) for the commit of the release. macOS was not checked:
+no runner was available.
 
 ## Release sequence
 
