@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>obf-minify-build: compress a static site in one command</title>
+    <meta name="description" content="Compresses HTML, CSS and JavaScript of a static site, gives every file a hashed name and fixes all links. Try it in the browser.">
+    <link rel="canonical" href="https://d9911.github.io/obf-minify-build/">
+    <meta name="theme-color" content="#f3f6fc" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#182132" media="(prefers-color-scheme: dark)">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="obf-minify-build">
+    <meta property="og:description" content="Compresses HTML, CSS and JavaScript of a static site, gives every file a hashed name and fixes all links. Try it in the browser.">
+    <meta property="og:url" content="https://d9911.github.io/obf-minify-build/">
+    <meta property="og:image" content="https://d9911.github.io/obf-minify-build/assets/social.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="stylesheet" href="app/styles/fonts.css">
+    <link rel="stylesheet" href="app/styles/tokens.css">
+    <link rel="stylesheet" href="app/styles/base.css">
+    <link rel="stylesheet" href="app/styles/layout.css">
+    <link rel="stylesheet" href="features/language/language.css">
+    <link rel="stylesheet" href="features/copy-code/copy-code.css">
+    <link rel="stylesheet" href="features/playground/playground.css">
+    <link rel="stylesheet" href="features/design-prompt/design-prompt.css">
+    <script type="module" src="app/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+    <header class="header">
+      <a class="header__name" href="./"><img src="assets/favicon.svg" width="36" height="36" alt="">obf-minify-build</a>
+      <nav class="header__links" aria-label="obf-minify-build">
+        <a href="https://github.com/d9911/obf-minify-build">GitHub</a>
+        <a href="https://www.npmjs.com/package/obf-minify-build">npm</a>
+      </nav>
+      <div class="language">
+        <label class="sr-only" for="language" data-i18n="lang">Language</label>
+        <select id="language">
+          <option value="en" lang="en">English</option>
+          <option value="es" lang="es">Español</option>
+          <option value="ko" lang="ko">한국어</option>
+          <option value="de" lang="de">Deutsch</option>
+          <option value="ja" lang="ja">日本語</option>
+          <option value="pt" lang="pt">Português</option>
+          <option value="ro" lang="ro">Română</option>
+          <option value="uk" lang="uk">Українська</option>
+          <option value="ru" lang="ru">Русский</option>
+        </select>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="section intro">
+        <h1 data-i18n="title">Ready to publish in one command</h1>
+        <p class="lead" data-i18n="tag">Builds a static site for publishing: compresses HTML, CSS and JavaScript, gives every file a hashed name and fixes all links to it. One command, no dependencies.</p>
+        <div class="command">
+          <pre tabindex="0"><code>npm install --save-dev obf-minify-build</code></pre>
+          <button type="button" data-copy data-i18n="copy">Copy</button>
+        </div>
+      </section>
+
+      <section class="section try" id="try">
+        <h2 data-i18n="try_h">Try it here</h2>
+        <p class="lead" data-i18n="try_p">Edit the code. It is compressed in your browser and is not sent anywhere.</p>
+        <div class="playground__bar more">
+          <fieldset class="playground__kinds" data-play="kinds">
+            <legend class="sr-only" data-i18n="source">Source</legend>
+            <label><input type="radio" name="kind" value="js" checked><span>JavaScript</span></label>
+            <label><input type="radio" name="kind" value="css"><span>CSS</span></label>
+            <label><input type="radio" name="kind" value="html"><span>HTML</span></label>
+          </fieldset>
+          <div class="playground__switches" data-play="switches">
+            <label><input type="checkbox" data-play="names" checked><span data-i18n="names">Shorten local names</span></label>
+            <label><input type="checkbox" data-play="strings"><span data-i18n="strings">Encode strings</span></label>
+          </div>
+        </div>
+        <div class="sizes">
+          <p data-play="before"></p>
+          <p data-play="after"></p>
+        </div>
+        <div class="panels">
+          <div class="panel panel--source">
+            <label class="panel__name" for="play-source" data-i18n="source">Source</label>
+            <textarea id="play-source" data-play="source" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+          </div>
+          <div class="panel panel--result">
+            <span class="panel__name" id="play-result" data-i18n="result">Result</span>
+            <pre tabindex="0" role="region" aria-labelledby="play-result" data-play="result"></pre>
+          </div>
+        </div>
+        <p class="playground__message" data-play="message" role="status"></p>
+      </section>
+
+      <section class="section">
+        <h2 data-i18n="files_h">New names for changed files</h2>
+        <p class="lead" data-i18n="files_p">The blue characters are a hash of the content. A changed file gets a new name, and so does every file that refers to it, so visitors never see an old version.</p>
+        <table class="files more">
+          <thead>
+            <tr><th scope="col">src</th><th scope="col">dist</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>index.html</td><td>index.html</td></tr>
+            <tr><td>css/app.css</td><td>css/app.<b>8742076f</b>.css</td></tr>
+            <tr><td>img/logo.svg</td><td>img/logo.<b>c7a99222</b>.svg</td></tr>
+            <tr><td>js/app.js</td><td>js/app.<b>90dc6c31</b>.js</td></tr>
+            <tr><td>js/price.js</td><td>js/price.<b>a718d43f</b>.js</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section">
+        <h2 data-i18n="h_can">What it can do</h2>
+        <dl class="features">
+          <div><dt data-i18n="can0_h">Compresses</dt><dd data-i18n="can0">Removes comments and spaces from HTML, CSS and JavaScript, including code inside the page</dd></div>
+          <div><dt data-i18n="can1_h">Hashes and links</dt><dd data-i18n="can1"><code>app.js</code> becomes <code>app.90dc6c31.js</code>, and links in HTML, CSS, imports and the web manifest follow</dd></div>
+          <div><dt data-i18n="can2_h">Honest cache</dt><dd data-i18n="can2">When a file changes, the files that refer to it get new names too, so browsers never mix versions</dd></div>
+          <div><dt data-i18n="can3_h">Light obfuscation</dt><dd data-i18n="can3">Encodes strings and shortens local names</dd></div>
+          <div><dt data-i18n="can4_h">TypeScript</dt><dd data-i18n="can4">Compiles <code>.ts</code> files if TypeScript is installed in your project</dd></div>
+          <div><dt data-i18n="can5_h">One file</dt><dd data-i18n="can5">Puts CSS and JavaScript inside the HTML when you ask for it</dd></div>
+          <div><dt data-i18n="can6_h">Careful</dt><dd data-i18n="can6">Code it cannot read safely stays as it was, and you see a warning</dd></div>
+          <div><dt data-i18n="can7_h">No dependencies</dt><dd data-i18n="can7">Installs one package that needs only Node.js</dd></div>
+          <div><dt data-i18n="can8_h">Command and API</dt><dd data-i18n="can8">Works from the terminal, npm scripts and your own code</dd></div>
+        </dl>
+      </section>
+
+      <section class="section">
+        <h2 data-i18n="h_quick">Quick start</h2>
+        <div class="start">
+          <div>
+            <p data-i18n="quick">You need Node.js 18 or newer. The site is in the <code>src</code> folder, the result goes to <code>dist</code>:</p>
+            <div class="command">
+              <pre tabindex="0"><code>npx obf-minify-build --src src --out dist</code></pre>
+              <button type="button" data-copy data-i18n="copy">Copy</button>
+            </div>
+          </div>
+          <div>
+            <p data-i18n="quick2">For every day, add the command to <code>package.json</code>:</p>
+            <div class="command">
+              <pre tabindex="0"><code>"build": "obf-minify-build --src src --out dist"</code></pre>
+              <button type="button" data-copy data-i18n="copy">Copy</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 data-i18n="h_opt">Options</h2>
+        <table class="options">
+          <tbody>
+            <tr><th scope="row"><code>--src &lt;dir&gt;</code></th><td data-i18n="opt0">Folder with the source files, <code>src</code> by default</td></tr>
+            <tr><th scope="row"><code>--out &lt;dir&gt;</code></th><td data-i18n="opt1">Folder for the result, <code>build</code> by default; <b>it is deleted and created again on every build</b></td></tr>
+            <tr><th scope="row"><code>--inline-css</code></th><td data-i18n="opt2">Put local styles inside the HTML</td></tr>
+            <tr><th scope="row"><code>--inline-js</code></th><td data-i18n="opt3">Put local scripts inside the HTML</td></tr>
+            <tr><th scope="row"><code>--inline-all</code></th><td data-i18n="opt4">Both at once</td></tr>
+            <tr><th scope="row"><code>--generate-index</code></th><td data-i18n="opt5">Create a simple <code>index.html</code> if there is no HTML</td></tr>
+            <tr><th scope="row"><code>--no-hash</code></th><td data-i18n="opt6">Keep all file names; needed for sites with a service worker</td></tr>
+            <tr><th scope="row"><code>--no-hash-for &lt;list&gt;</code></th><td data-i18n="opt7">Keep the names of files whose path contains one of the words, for example <code>sw.js,img/</code></td></tr>
+            <tr><th scope="row"><code>--skip-obfuscation</code></th><td data-i18n="opt8">Only compress JavaScript, without encoding and renaming</td></tr>
+            <tr><th scope="row"><code>--skip-obfuscation-for &lt;list&gt;</code></th><td data-i18n="opt9">The same for files whose path contains one of the words, for example <code>vendor,jquery</code></td></tr>
+            <tr><th scope="row"><code>--version, --help</code></th><td data-i18n="opt10">Version and help</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section">
+        <h2 data-i18n="h_know">Good to know</h2>
+        <ul class="notes">
+          <li data-i18n="know0">Obfuscation only makes code harder to read. It does not protect it: never keep passwords or keys in a site.</li>
+          <li data-i18n="know1">Hashed names go to CSS, JS, PNG, JPG, GIF, SVG and WebP files. Paths written as plain strings, such as <code>fetch('img/a.png')</code> or <code>new Worker('w.js')</code>, are not changed, so such files will not be found. The build warns you about them; <code>--no-hash-for</code> keeps their names, and a site with a service worker needs <code>--no-hash</code>. JSON, fonts and other files keep their names.</li>
+          <li data-i18n="know2">TypeScript is compiled without type checking; run <code>tsc --noEmit</code> for that. <code>.tsx</code> is not supported, and imports need the <code>.js</code> ending.</li>
+          <li data-i18n="know3">Files with <code>eval</code>, <code>with</code> or decorators are published without compression, with a warning.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <ul>
+        <li><a href="https://github.com/d9911/obf-minify-build/blob/main/docs/API.md">API</a></li>
+        <li><a href="https://github.com/d9911/obf-minify-build/blob/main/docs/EXAMPLES.md" data-i18n="examples">Examples</a></li>
+        <li><a href="https://github.com/d9911/obf-minify-build/blob/main/CHANGELOG.md" data-i18n="changes">Changelog</a></li>
+        <li><a href="https://github.com/d9911/obf-minify-build/issues" data-i18n="report">Report a problem</a></li>
+      </ul>
+      <div class="design-prompt">
+        <p data-design-status role="status"></p>
+        <img src="assets/favicon.svg" width="30" height="30" alt="" draggable="false" data-design-spot>
+      </div>
+      <p>© 2024–<span data-current-year>2026</span> <a href="https://d9911.org/" rel="author">Denis Gutsuliak</a>, <a href="https://github.com/d9911/obf-minify-build/blob/main/LICENSE">GNU GPL v3</a></p>
+    </footer>
+  </body>
+</html>

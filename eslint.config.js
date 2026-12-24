@@ -16,5 +16,9 @@ export default [
       'no-unused-vars': 'warn',
       'no-console': 'off'
     }
+  },
+  {
+    files: ['src/**/*.js'],
+    languageOptions: { globals: globals.browser }
   }
 ];

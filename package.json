@@ -72,13 +72,13 @@
     "typescript": "^7.0.2"
   },
   "scripts": {
-    "build": "node bin/cli.js",
-    "dev": "onchange 'src/**/*' -- npm run build",
+    "build": "node tools/build-site.mjs",
+    "dev": "onchange 'src/**/*' 'lib/transform/**/*' -- npm run build",
     "test": "node --test test/*.test.js",
     "test:cli": "node --test test/cli.test.js",
     "test:e2e": "node --test test/e2e/spa.test.js",
     "test:package": "node --test test/package.test.js",
-    "lint": "eslint bin lib test src/js .github/scripts && stylelint \"src/css/**/*.css\" && htmlhint src/html"
+    "lint": "eslint bin lib test src tools .github/scripts && stylelint \"src/**/*.css\" && htmlhint src/index.html"
   },
   "engines": {
     "node": ">=18"
@@ -90,5 +90,5 @@
   "bugs": {
     "url": "https://github.com/d9911/obf-minify-build/issues"
   },
-  "homepage": "https://github.com/d9911/obf-minify-build#readme"
+  "homepage": "https://d9911.github.io/obf-minify-build/"
 }

@@ -37,6 +37,8 @@ the API, without Make, shell utilities, or production dependencies.
 - The previous output is deleted only after a successful transformation.
 - An output directory that contains the working directory is rejected.
 - Service files such as `.DS_Store` and `.gitkeep` are not copied.
+- The project page is new: it compresses your code in the browser with the engine
+  of the package.
 - README is available in nine languages. Translations are in `docs/` and are no
   longer part of the npm package.
 

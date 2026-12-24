@@ -1,0 +1,36 @@
+/* Violet always means the source, blue always means the result. */
+:root {
+  --ground: #f3f6fc;
+  --ink: #182132;
+  --soft: #46536b;
+  --line: #c3cee0;
+  --source: #ecd6f1;
+  --source-strong: #8b3b9b;
+  --result: #c6e2fb;
+  --result-strong: #14609f;
+  --button: #182132;
+  --button-ink: #f3f6fc;
+  --font: 'Onest', 'Apple SD Gothic Neo', 'Hiragino Sans', 'Noto Sans KR', 'Noto Sans JP',
+    'Malgun Gothic', 'Yu Gothic', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --page: 78rem;
+  --gap: clamp(4rem, 9vw, 7rem);
+
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #182132;
+    --ink: #eef3fb;
+    --soft: #b4c1d6;
+    --line: #3d4c66;
+    --source: #46294f;
+    --source-strong: #dfa6ea;
+    --result: #17446b;
+    --result-strong: #90caf9;
+    --button: #90caf9;
+    --button-ink: #101827;
+  }
+}

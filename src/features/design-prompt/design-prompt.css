@@ -1,0 +1,10 @@
+.design-prompt {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.design-prompt img {
+  display: block;
+  user-select: none;
+}

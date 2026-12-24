@@ -1,22 +1,18 @@
-<div align="center">
+<p align="center"><img src="../src/assets/favicon.svg" width="112" alt=""></p>
 
-<img src="../src/assets/favicon.svg" width="112" alt="">
+<h1 align="center">obf-minify-build</h1>
 
-# obf-minify-build
+<p align="center"><a href="../README.md">English</a> · <a href="README.es.md">Español</a> · <b>한국어</b> · <a href="README.de.md">Deutsch</a> · <a href="README.ja.md">日本語</a> · <a href="README.pt.md">Português</a> · <a href="README.ro.md">Română</a> · <a href="README.uk.md">Українська</a> · <a href="README.ru.md">Русский</a></p>
 
-[English](../README.md) · [Español](README.es.md) · **한국어** · [Deutsch](README.de.md) · [日本語](README.ja.md) · [Português](README.pt.md) · [Română](README.ro.md) · [Українська](README.uk.md) · [Русский](README.ru.md)
+<p align="center"><img alt="Node.js 18+" src="https://img.shields.io/badge/Node.js%2018%2B-5FA04E?style=for-the-badge&amp;logo=nodedotjs&amp;logoColor=white"> <img alt="JavaScript ESM" src="https://img.shields.io/badge/JavaScript%20ESM-F7DF1E?style=for-the-badge&amp;logo=javascript&amp;logoColor=black"> <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&amp;logo=typescript&amp;logoColor=white"> <img alt="0 dependencies" src="https://img.shields.io/badge/0%20dependencies-0B6B3F?style=for-the-badge"> <img alt="CLI + API" src="https://img.shields.io/badge/CLI%20%2B%20API-4B5563?style=for-the-badge"></p>
 
-<img alt="Node.js 18+" src="https://img.shields.io/badge/Node.js%2018%2B-5FA04E?style=for-the-badge&amp;logo=nodedotjs&amp;logoColor=white"> <img alt="JavaScript ESM" src="https://img.shields.io/badge/JavaScript%20ESM-F7DF1E?style=for-the-badge&amp;logo=javascript&amp;logoColor=black"> <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&amp;logo=typescript&amp;logoColor=white"> <img alt="0 dependencies" src="https://img.shields.io/badge/0%20dependencies-0B6B3F?style=for-the-badge"> <img alt="CLI + API" src="https://img.shields.io/badge/CLI%20%2B%20API-4B5563?style=for-the-badge">
+<p align="center">정적 사이트를 배포용으로 빌드합니다. HTML, CSS, JavaScript를 압축하고, 파일마다 해시가 붙은 이름을 주고, 모든 링크를 고칩니다. 명령 하나, 의존성 없음.</p>
 
-정적 사이트를 배포용으로 빌드합니다. HTML, CSS, JavaScript를 압축하고, 파일마다 해시가 붙은 이름을 주고, 모든 링크를 고칩니다. 명령 하나, 의존성 없음.
+<p align="center"><a href="https://d9911.github.io/obf-minify-build/?lang=ko"><b>브라우저에서 사용해 보기</b></a> · <a href="https://www.npmjs.com/package/obf-minify-build">npm 패키지</a> · <a href="API.md">API</a> · <a href="EXAMPLES.md">예제</a> · <a href="../CHANGELOG.md">변경 기록</a> · <a href="https://d9911.org/">제작자 사이트</a></p>
 
-<a href="https://www.npmjs.com/package/obf-minify-build"><b>npm 패키지</b></a> · <a href="API.md">API</a> · <a href="EXAMPLES.md">예제</a> · <a href="../CHANGELOG.md">변경 기록</a> · <a href="https://d9911.org/">제작자 사이트</a>
+<p align="center"><a href="https://www.npmjs.com/package/obf-minify-build"><img alt="npm" src="https://img.shields.io/npm/v/obf-minify-build?color=ce93d8"></a> <a href="https://github.com/d9911/obf-minify-build/actions/workflows/check.yml"><img alt="Check" src="https://github.com/d9911/obf-minify-build/actions/workflows/check.yml/badge.svg"></a> <a href="../LICENSE"><img alt="GPL v3" src="https://img.shields.io/badge/license-GPL%20v3-90caf9"></a></p>
 
-[![npm](https://img.shields.io/npm/v/obf-minify-build?color=ce93d8)](https://www.npmjs.com/package/obf-minify-build) [![Check](https://github.com/d9911/obf-minify-build/actions/workflows/check.yml/badge.svg)](https://github.com/d9911/obf-minify-build/actions/workflows/check.yml) [![GPL v3](https://img.shields.io/badge/license-GPL%20v3-90caf9)](../LICENSE)
-
-<img src="demo.gif" width="900" alt="명령이 작은 사이트를 빌드하고, 파일 이름에 해시가 붙고, 코드가 짧아지는 모습">
-
-</div>
+<p align="center"><img src="demo.gif" width="900" alt="명령이 작은 사이트를 빌드하고, 파일 이름에 해시가 붙고, 코드가 짧아지는 모습"></p>
 
 ## 할 수 있는 일
 
@@ -165,7 +161,7 @@ npm install
 bin/              명령
 lib/              엔진: build()와 빌드 단계
 lib/transform/    HTML, CSS, JavaScript 압축
-src/              데모 페이지
+src/, tools/      데모 페이지
 test/             테스트
 docs/             문서, 이 페이지의 번역, 보관 자료
 .github/          push할 때마다 실행되는 검사

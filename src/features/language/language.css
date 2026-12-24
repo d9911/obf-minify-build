@@ -1,0 +1,7 @@
+.language select {
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--ground);
+}

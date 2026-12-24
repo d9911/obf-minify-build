@@ -1,0 +1,34 @@
+.command {
+  display: flex;
+  max-width: 44rem;
+  align-items: stretch;
+  border: 2px solid var(--ink);
+}
+
+.command pre {
+  min-width: 0;
+  flex: 1;
+  padding: 0.8rem 1rem;
+  overflow-x: auto;
+  font-size: 0.9375rem;
+}
+
+.command pre code {
+  font-size: inherit;
+  overflow-wrap: normal;
+}
+
+.command button {
+  min-width: 6.5rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 0;
+  background: var(--button);
+  color: var(--button-ink);
+  font-weight: 600;
+}
+
+.command button:hover {
+  background: var(--result-strong);
+  color: var(--ground);
+}

@@ -1,0 +1,178 @@
+.playground__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+}
+
+.playground__kinds {
+  display: flex;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.playground__kinds label {
+  position: relative;
+}
+
+.playground__kinds input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+  opacity: 0;
+}
+
+.playground__kinds span {
+  display: block;
+  padding: 0.6rem 1.1rem;
+  border: 2px solid var(--ink);
+  margin-right: -2px;
+  font-weight: 600;
+}
+
+.playground__kinds input:checked + span {
+  background: var(--button);
+  color: var(--button-ink);
+}
+
+.playground__kinds input:focus-visible + span {
+  position: relative;
+  outline: 3px solid var(--result-strong);
+  outline-offset: 2px;
+}
+
+.playground__switches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+
+.playground__switches label {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.playground__switches input {
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: var(--result-strong);
+}
+
+.playground__switches[hidden] {
+  display: none;
+}
+
+/* The width of each strip is the size of the code. */
+.sizes {
+  display: grid;
+  margin-top: 1.25rem;
+  gap: 2px;
+}
+
+.sizes p {
+  width: max(var(--size), 9rem);
+  max-width: 100%;
+  padding: 0.35rem 1rem;
+  font-size: 1.0625rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 640;
+  transition: width 0.35s ease-out;
+  white-space: nowrap;
+}
+
+.sizes p:first-child {
+  background: var(--source-strong);
+  color: var(--ground);
+}
+
+.sizes p:last-child {
+  background: var(--result-strong);
+  color: var(--ground);
+}
+
+.panels {
+  display: grid;
+  margin-top: 2px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.panel {
+  display: flex;
+  min-height: 22rem;
+  flex-direction: column;
+}
+
+.panel--source {
+  background: var(--source);
+}
+
+.panel--result {
+  background: var(--result);
+}
+
+.panel__name {
+  display: block;
+  padding: 0.9rem 1rem 0;
+  font-weight: 680;
+}
+
+.panel :is(textarea, pre) {
+  width: 100%;
+  flex: 1;
+  padding: 0.75rem 1rem 1.25rem;
+  border: 0;
+  margin: 0;
+  background: transparent;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  resize: none;
+  tab-size: 2;
+}
+
+.panel textarea {
+  overflow: auto;
+  outline-offset: -3px;
+  white-space: pre;
+}
+
+.panel pre {
+  max-height: 32rem;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.playground__message {
+  min-height: 1.6em;
+  margin-top: 0.75rem;
+  color: var(--soft);
+}
+
+@media (max-width: 48rem) {
+  .panels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .panel {
+    min-height: 14rem;
+  }
+
+  .panel textarea {
+    min-height: 17rem;
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sizes p {
+    transition: none;
+  }
+}

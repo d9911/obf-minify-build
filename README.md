@@ -1,22 +1,18 @@
-<div align="center">
+<p align="center"><img src="src/assets/favicon.svg" width="112" alt=""></p>
 
-<img src="src/assets/favicon.svg" width="112" alt="">
+<h1 align="center">obf-minify-build</h1>
 
-# obf-minify-build
+<p align="center"><b>English</b> · <a href="docs/README.es.md">Español</a> · <a href="docs/README.ko.md">한국어</a> · <a href="docs/README.de.md">Deutsch</a> · <a href="docs/README.ja.md">日本語</a> · <a href="docs/README.pt.md">Português</a> · <a href="docs/README.ro.md">Română</a> · <a href="docs/README.uk.md">Українська</a> · <a href="docs/README.ru.md">Русский</a></p>
 
-**English** · [Español](docs/README.es.md) · [한국어](docs/README.ko.md) · [Deutsch](docs/README.de.md) · [日本語](docs/README.ja.md) · [Português](docs/README.pt.md) · [Română](docs/README.ro.md) · [Українська](docs/README.uk.md) · [Русский](docs/README.ru.md)
+<p align="center"><img alt="Node.js 18+" src="https://img.shields.io/badge/Node.js%2018%2B-5FA04E?style=for-the-badge&amp;logo=nodedotjs&amp;logoColor=white"> <img alt="JavaScript ESM" src="https://img.shields.io/badge/JavaScript%20ESM-F7DF1E?style=for-the-badge&amp;logo=javascript&amp;logoColor=black"> <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&amp;logo=typescript&amp;logoColor=white"> <img alt="0 dependencies" src="https://img.shields.io/badge/0%20dependencies-0B6B3F?style=for-the-badge"> <img alt="CLI + API" src="https://img.shields.io/badge/CLI%20%2B%20API-4B5563?style=for-the-badge"></p>
 
-<img alt="Node.js 18+" src="https://img.shields.io/badge/Node.js%2018%2B-5FA04E?style=for-the-badge&amp;logo=nodedotjs&amp;logoColor=white"> <img alt="JavaScript ESM" src="https://img.shields.io/badge/JavaScript%20ESM-F7DF1E?style=for-the-badge&amp;logo=javascript&amp;logoColor=black"> <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&amp;logo=typescript&amp;logoColor=white"> <img alt="0 dependencies" src="https://img.shields.io/badge/0%20dependencies-0B6B3F?style=for-the-badge"> <img alt="CLI + API" src="https://img.shields.io/badge/CLI%20%2B%20API-4B5563?style=for-the-badge">
+<p align="center">Builds a static site for publishing: compresses HTML, CSS and JavaScript, gives every file a hashed name and fixes all links to it. One command, no dependencies.</p>
 
-Builds a static site for publishing: compresses HTML, CSS and JavaScript, gives every file a hashed name and fixes all links to it. One command, no dependencies.
+<p align="center"><a href="https://d9911.github.io/obf-minify-build/"><b>Try it in the browser</b></a> · <a href="https://www.npmjs.com/package/obf-minify-build">npm package</a> · <a href="docs/API.md">API</a> · <a href="docs/EXAMPLES.md">Examples</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="https://d9911.org/">Author’s site</a></p>
 
-<a href="https://www.npmjs.com/package/obf-minify-build"><b>npm package</b></a> · <a href="docs/API.md">API</a> · <a href="docs/EXAMPLES.md">Examples</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="https://d9911.org/">Author’s site</a>
+<p align="center"><a href="https://www.npmjs.com/package/obf-minify-build"><img alt="npm" src="https://img.shields.io/npm/v/obf-minify-build?color=ce93d8"></a> <a href="https://github.com/d9911/obf-minify-build/actions/workflows/check.yml"><img alt="Check" src="https://github.com/d9911/obf-minify-build/actions/workflows/check.yml/badge.svg"></a> <a href="LICENSE"><img alt="GPL v3" src="https://img.shields.io/badge/license-GPL%20v3-90caf9"></a></p>
 
-[![npm](https://img.shields.io/npm/v/obf-minify-build?color=ce93d8)](https://www.npmjs.com/package/obf-minify-build) [![Check](https://github.com/d9911/obf-minify-build/actions/workflows/check.yml/badge.svg)](https://github.com/d9911/obf-minify-build/actions/workflows/check.yml) [![GPL v3](https://img.shields.io/badge/license-GPL%20v3-90caf9)](LICENSE)
-
-<img src="docs/demo.gif" width="900" alt="The command builds a small site, the files get hashed names, and the code becomes shorter">
-
-</div>
+<p align="center"><img src="docs/demo.gif" width="900" alt="The command builds a small site, the files get hashed names, and the code becomes shorter"></p>
 
 ## What it can do
 
@@ -165,7 +161,7 @@ More about the checks: <a href="docs/TESTING.md">docs/TESTING.md</a>. Something 
 bin/              the command
 lib/              the engine: build() and the steps of a build
 lib/transform/    compression of HTML, CSS and JavaScript
-src/              demo page
+src/, tools/      demo page
 test/             tests
 docs/             documentation, translations of this page, archive
 .github/          checks on every push
