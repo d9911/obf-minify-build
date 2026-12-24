@@ -16,8 +16,13 @@
 }
 ```
 
-`^0.0.5` is appropriate after stable `0.0.5` is published. During validation,
-install the explicitly approved `0.0.4-rc.N` or the npm `rc` tag.
+## Site with a service worker
+
+A service worker lists files by name, so the names must not change:
+
+```bash
+npx obf-minify-build --src src --out dist --no-hash
+```
 
 ## API script
 

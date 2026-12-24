@@ -22,6 +22,17 @@ test('CSS scanner preserves license comments, strings, URLs, and calc spacing', 
   assert.match(result, /calc\(100% - 1px\)/);
 });
 
+test('CSS scanner keeps selectors, strings, and raw URLs unchanged', () => {
+  assert.equal(
+    transformCss('.a :hover { color: red; } .b::after { content: ";}"; }', 'app.css', config),
+    '.a :hover{color:red} .b::after{content:";}"}',
+  );
+  assert.equal(
+    transformCss('a { background: url(data:image/svg+xml;/*x*/,<b>); }', 'app.css', config),
+    'a{background:url(data:image/svg+xml;/*x*/,<b>)}',
+  );
+});
+
 test('CSS scanner keeps source when compaction is disabled', () => {
   const source = '/* keep */ a { color: red; }';
   assert.equal(

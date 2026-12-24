@@ -1,6 +1,6 @@
 {
   "name": "obf-minify-build",
-  "version": "0.0.4-rc.4",
+  "version": "0.0.5",
   "description": "Zero-runtime-dependency static frontend builds with optional TypeScript, minification, inlining, and hashed assets.",
   "type": "module",
   "main": "lib/index.js",
@@ -12,7 +12,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/denis991/obf-minify-build.git"
+    "url": "git+https://github.com/d9911/obf-minify-build.git"
   },
   "keywords": [
     "minify",
@@ -40,10 +40,9 @@
   "license": "GPL-3.0-only",
   "files": [
     "README.md",
-    "README.ru.md",
     "CHANGELOG.md",
     "LICENSE",
-    "docs/README.md",
+    "docs/API.md",
     "docs/EXAMPLES.md",
     "docs/TESTING.md",
     "docs/TROUBLESHOOTING.md",
@@ -64,12 +63,10 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "eslint": "^10.7.0",
-    "glob": "^13.0.6",
     "globals": "^17.7.0",
     "htmlhint": "^1.9.2",
     "onchange": "^7.1.0",
     "playwright": "^1.61.1",
-    "replace-in-file": "^8.4.0",
     "stylelint": "^17.14.1",
     "stylelint-config-standard": "^40.0.0",
     "typescript": "^7.0.2"
@@ -79,9 +76,9 @@
     "dev": "onchange 'src/**/*' -- npm run build",
     "test": "node --test test/*.test.js",
     "test:cli": "node --test test/cli.test.js",
-    "test:e2e": "node --test test/e2e.test.js",
+    "test:e2e": "node --test test/e2e/spa.test.js",
     "test:package": "node --test test/package.test.js",
-    "lint": "eslint bin lib scripts test src/js && stylelint \"src/css/**/*.css\" && htmlhint src/html"
+    "lint": "eslint bin lib test src/js .github/scripts && stylelint \"src/css/**/*.css\" && htmlhint src/html"
   },
   "engines": {
     "node": ">=18"
@@ -90,5 +87,8 @@
     ">0.25%",
     "not dead"
   ],
-  "homepage": "https://github.com/denis991/obf-minify-build#readme"
+  "bugs": {
+    "url": "https://github.com/d9911/obf-minify-build/issues"
+  },
+  "homepage": "https://github.com/d9911/obf-minify-build#readme"
 }

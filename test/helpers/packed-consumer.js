@@ -4,11 +4,32 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { projectRoot } from './project.js';
 
-function npmExecutable() {
-  return path.join(
-    path.dirname(process.execPath),
-    process.platform === 'win32' ? 'npm.cmd' : 'npm',
+// Windows cannot start .cmd files without a shell, so npm and the installed CLI
+// are started as Node.js scripts there.
+export function runNpm(args, options) {
+  if (process.env.npm_execpath) {
+    return runConsumer(process.execPath, [process.env.npm_execpath, ...args], options);
+  }
+  return runConsumer(
+    path.join(path.dirname(process.execPath), 'npm'),
+    args,
+    options,
   );
+}
+
+export function runInstalledCli(consumer, args, options) {
+  const packageRoot = path.join(consumer, 'node_modules', 'obf-minify-build');
+  return process.platform === 'win32'
+    ? runConsumer(
+      process.execPath,
+      [path.join(packageRoot, 'bin', 'cli.js'), ...args],
+      options,
+    )
+    : runConsumer(
+      path.join(consumer, 'node_modules', '.bin', 'obf-minify-build'),
+      args,
+      options,
+    );
 }
 
 export function runConsumer(
@@ -56,17 +77,14 @@ export async function createPackedConsumer(
     PATH: `${executableDirectory}${path.delimiter}${process.env.PATH ?? ''}`,
     npm_config_cache: path.join(temporaryRoot, 'npm-cache'),
   };
-  const npm = npmExecutable();
-  const packResult = runConsumer(
-    npm,
+  const packResult = runNpm(
     ['pack', '--json', '--pack-destination', packDirectory],
     { cwd: projectRoot, env },
   );
   const [packed] = JSON.parse(packResult.stdout);
   const tarball = path.join(packDirectory, packed.filename);
 
-  runConsumer(
-    npm,
+  runNpm(
     [
       'install',
       '--ignore-scripts',
@@ -80,8 +98,7 @@ export async function createPackedConsumer(
   );
 
   if (installTypeScript) {
-    runConsumer(
-      npm,
+    runNpm(
       [
         'install',
         '--ignore-scripts',
@@ -95,13 +112,8 @@ export async function createPackedConsumer(
     );
   }
 
-  const cliName = process.platform === 'win32'
-    ? 'obf-minify-build.cmd'
-    : 'obf-minify-build';
-
   return {
     root: consumer,
-    cli: path.join(consumer, 'node_modules', '.bin', cliName),
     env,
     tarball,
     packedFiles: packed.files.map(file => file.path),

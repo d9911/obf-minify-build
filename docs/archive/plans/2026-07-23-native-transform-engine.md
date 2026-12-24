@@ -1,7 +1,5 @@
 # Native Transform Engine Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Implement original zero-runtime HTML, CSS, and JavaScript transformation code with conservative ES2026 fallback, TypeScript integration, safe string encoding, and local identifier renaming.
 
 **Architecture:** Focused state-machine scanners produce tokens without external parsers. JavaScript transformations operate only on confidently classified tokens and otherwise emit the original file with a warning. The existing build pipeline owns file selection, TypeScript compilation, inlining, hashing, and warning aggregation.

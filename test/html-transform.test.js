@@ -14,6 +14,11 @@ test('HTML scanner removes ordinary comments and safe whitespace', () => {
   assert.equal(result, '<main>Hello world</main><p title="a  b">Test</p>');
 });
 
+test('HTML scanner keeps spaces between words and inline tags', () => {
+  const source = '<p>Hello <b>big</b> world, a < b, it\'s\u00a0fine</p><img alt="C:\\">';
+  assert.equal(transformHtml(source, 'index.html', config), source);
+});
+
 test('HTML scanner preserves conditional and raw text content', () => {
   const source = '<!--[if IE]>keep<![endif]--><pre>  a\n b </pre>'
     + '<textarea> x  y </textarea><script>const x = "a  b";</script>';

@@ -1,0 +1,28 @@
+name: Update year
+
+# GitHub switches a schedule off after 60 days without activity in a public repository,
+# so the year is also checked on every push and can be updated by hand on the Actions tab.
+on:
+  schedule:
+    - cron: '7 0 1 1 *'
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  year:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Update the year
+        run: node .github/scripts/update-year.mjs
+      - name: Commit the change, if there is one
+        run: |
+          if git diff --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -am 'docs: update the project years'
+          git push

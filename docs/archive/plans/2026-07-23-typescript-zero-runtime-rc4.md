@@ -1,7 +1,5 @@
 # TypeScript Zero-Runtime RC4 Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Add automatic `.ts` to `.js` compilation through an optional TypeScript peer and remove all production dependencies for `0.0.4-rc.4`.
 
 **Architecture:** The file-discovery stage maps source paths to emitted paths and gives `.ts` precedence over matching `.js`. A focused TypeScript adapter dynamically resolves the consumer's optional peer only when required. Built-in conservative HTML/CSS/JavaScript transforms replace production third-party processors while hashing, inlining, CLI, API, and Make continue through the existing pipeline.

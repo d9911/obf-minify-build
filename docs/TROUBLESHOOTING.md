@@ -53,6 +53,13 @@ import { build } from 'obf-minify-build';
 await build();
 ```
 
+## A file loaded from JavaScript returns 404
+
+Only `import` paths are rewritten in JavaScript. A path in an ordinary string,
+such as `fetch('img/a.png')`, still has the old name. The build warns
+about such paths. Keep the name with `--no-hash-for img/`, or use `--no-hash` for
+a site with a service worker.
+
 ## Make is unavailable
 
 Use the CLI directly. Make is optional:

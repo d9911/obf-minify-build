@@ -1,7 +1,11 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
+  createManifest,
+  findPlainPaths,
   rewriteCssReferences,
+  rewriteHtmlReferences,
+  rewriteJsonReferences,
   rewriteJavaScriptReferences,
 } from '../lib/build/references.js';
 
@@ -105,4 +109,54 @@ test('does not rewrite CSS-like text inside comments or ordinary strings', () =>
   ].join('\n');
 
   assert.equal(rewriteCssReferences(source, 'css/app.css', manifest), source);
+});
+
+test('rewrites every local reference in HTML, inline code, and web manifests', () => {
+  const html = rewriteHtmlReferences(
+    '<img srcset="assets/grid.svg 1x, assets/grid.svg 2x" src=assets/grid.svg>'
+      + '<p style="background:url(assets/grid.svg)">src="assets/grid.svg"</p>'
+      + '<style>a{b:url(assets/grid.svg)}</style>'
+      + '<script type="module">import "./js/store.js";</script>',
+    'index.html',
+    manifest,
+  );
+
+  assert.equal(html.match(/grid\.44444444\.svg/g).length, 5);
+  assert.match(html, />src="assets\/grid\.svg"</);
+  assert.match(html, /import "\.\/js\/store\.11111111\.js"/);
+  assert.equal(
+    rewriteJsonReferences('{ "src": "/assets/grid.svg" }', 'app.webmanifest', manifest),
+    '{ "src": "/assets/grid.44444444.svg" }',
+  );
+});
+
+test('a changed dependency renames the files that import it', () => {
+  const files = store => new Map([
+    ['js/app.js', 'import "./store.js";'],
+    ['js/store.js', store],
+    ['js/other.js', 'window.other = 1;'],
+  ]);
+  const before = createManifest(files('export const a = 1;'));
+  const after = createManifest(files('export const a = 2;'));
+
+  assert.notEqual(before['js/store.js'], after['js/store.js']);
+  assert.notEqual(before['js/app.js'], after['js/app.js']);
+  assert.equal(before['js/other.js'], after['js/other.js']);
+});
+
+test('reports renamed files that ordinary strings still use', () => {
+  const source = "import './store.js'; import('./feature.js'); "
+    + "fetch('assets/grid.svg'); fetch('../assets/grid.svg'); alert('store');";
+
+  assert.deepEqual(
+    findPlainPaths(source, 'js/app.js', manifest),
+    ['assets/grid.svg', '../assets/grid.svg'],
+  );
+});
+
+test('files can keep their names', () => {
+  const files = new Map([['sw.js', 'self.a = 1;'], ['js/app.js', 'window.b = 1;']]);
+  const kept = createManifest(files, relativePath => relativePath === 'sw.js');
+
+  assert.deepEqual(Object.keys(kept), ['js/app.js']);
 });

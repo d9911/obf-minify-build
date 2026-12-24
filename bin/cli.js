@@ -13,8 +13,10 @@ Options:
   --inline-js                    Inline local scripts into HTML
   --inline-all                   Inline local stylesheets and scripts
   --generate-index               Generate index.html when no HTML exists
-  --skip-obfuscation             Deprecated compatibility option (no effect)
-  --skip-obfuscation-for <list>  Deprecated compatibility option (no effect)
+  --no-hash                      Keep all file names, for sites with a service worker
+  --no-hash-for <list>           Keep names of files whose path contains a listed value
+  --skip-obfuscation             Minify JavaScript without encoding or renaming
+  --skip-obfuscation-for <list>  The same for paths containing a listed value
   --no-make                      Deprecated compatibility option (no effect)
   --version, -v                  Show package version
   --help, -h                     Show this help
@@ -28,6 +30,7 @@ Examples:
 const VALUE_OPTIONS = new Map([
   ['--src', 'src'],
   ['--out', 'out'],
+  ['--no-hash-for', 'noHashFor'],
   ['--skip-obfuscation-for', 'skipObfuscationFor'],
 ]);
 
@@ -36,6 +39,7 @@ const BOOLEAN_OPTIONS = new Map([
   ['--inline-js', 'inlineJs'],
   ['--inline-all', 'inlineAll'],
   ['--generate-index', 'generateIndex'],
+  ['--no-hash', 'noHash'],
   ['--skip-obfuscation', 'skipObfuscation'],
 ]);
 
@@ -57,7 +61,7 @@ function parseArguments(args) {
         throw new Error(`${argument} requires a value`);
       }
       const option = VALUE_OPTIONS.get(argument);
-      options[option] = option === 'skipObfuscationFor'
+      options[option] = option.endsWith('For')
         ? value.split(',').map(item => item.trim()).filter(Boolean)
         : value;
       index += 1;

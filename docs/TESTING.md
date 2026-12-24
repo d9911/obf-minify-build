@@ -5,7 +5,6 @@
 ```bash
 npm install
 npm test
-npm run test:cli
 npm run test:e2e
 npm run lint
 npm pack --dry-run
@@ -14,7 +13,7 @@ npm pack --dry-run
 The tests use operating-system temporary directories. They do not delete the
 repository's `build/`, `dist/`, or tracked fixture placeholders.
 
-The browser suite requires a local Chromium installation managed by the
+The browser suite is separate from `npm test` and requires a local Chromium installation managed by the
 development-only Playwright package:
 
 ```bash
@@ -32,7 +31,7 @@ an ephemeral loopback port.
 - asynchronous API results and failures;
 - path validation and directories containing spaces;
 - HTML/CSS minification;
-- JavaScript preservation and TypeScript-to-JavaScript compilation;
+- TypeScript-to-JavaScript compilation;
 - native JavaScript lexing, minification, string encoding, safe local renaming,
   and unchanged-output fallback;
 - content hashing and HTML reference rewriting;
@@ -48,30 +47,30 @@ an ephemeral loopback port.
 
 ## Runtime matrix
 
-The declared target is Node.js 18, 20, and 22 on Windows, macOS, and Linux. Record
-the exact versions and command results for each release candidate. Do not mark an
-environment as verified when it was unavailable.
+`.github/workflows/check.yml` runs the tests on every push: Node.js 18, 20, 22,
+and 24 on Ubuntu, and Node.js 22 on Windows and macOS. The linters and the
+browser test run on Ubuntu. Do not call an environment verified before its job
+has passed.
 
-### Local verification on 2026-07-23
+### Local verification of `0.0.5` on 2026-12-24
 
-| Runtime         | Environment                   | Result                                                       |
-| --------------- | ----------------------------- | ------------------------------------------------------------ |
-| Node.js 18      | Not available for this RC run | Unverified for `0.0.4-rc.4`                                  |
-| Node.js 20.20.2 | macOS, local NVM installation | 49/49 native-engine, API, CLI, TypeScript, and Make tests     |
-| Node.js 22.22.3 | macOS, local NVM installation | 51/51 tests, including zero-dependency tarball installation   |
-| Node.js 24.18.0 | macOS, local NVM installation | 49/49 native-engine, API, CLI, TypeScript, and Make tests     |
+| Check | Environment | Result |
+| --- | --- | --- |
+| Engine, API, CLI, Make, and package tests | Linux, Node.js 18.20.8, 20.20.2, 22.24.0, 24.24.0 | 69/69 on each |
+| Packed TypeScript application | Linux, Node.js 22.24.0, Chromium | passed |
+| Syntax tree and variable bindings before and after | 6,846 JavaScript files from npm packages | 0 differences; 28 files left unchanged with a warning |
+| Seven published sites, original and built, with clicks and typing | Linux, Chromium | no new page errors; five sites have the same text and styles, two show random or changing content |
+| Three sites with a service worker, built with `--no-hash` | Linux, Chromium | open without a network |
 
-Windows and Linux were not available in this local run and therefore remain
-unverified here. The implementation uses Node.js filesystem/path APIs and has no
-required shell commands, but that is an architectural property rather than
-evidence of a successful Windows or Linux test.
+The sites: ColorFlow, Dice, DigitRoller, IconForge, KeyChameleon, MarkMirror,
+and TextAnalyzer.
+
+Windows and macOS were not checked locally for this version.
 
 ## Release sequence
 
-1. Keep validation builds in the `0.0.4-rc.N` series.
-2. Run all checks against the exact `npm pack` tarball.
-3. Publish an RC only after maintainer approval.
-4. Repeat consumer testing against the published RC.
-5. Release stable `0.0.5` only after the matrix and documentation are accepted.
-
-This repository workflow does not automatically publish or push.
+1. Change the version in `package.json` and add its section to `CHANGELOG.md`.
+2. Push to `main` and wait until the Check workflow passes.
+3. Push the tag `v<version>`. The Release workflow repeats the checks and creates
+   a GitHub release with the npm archive and its checksum.
+4. Publish the same version to npm by hand.

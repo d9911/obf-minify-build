@@ -26,3 +26,7 @@ Thumbs.db
 Icon?
 # Icon? also matches an "icons" folder on case-insensitive file systems; keep it tracked
 !icons/
+
+# Archives made by "npm pack" and local Cloudflare files
+*.tgz
+.wrangler/

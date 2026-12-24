@@ -1,7 +1,5 @@
 # Packed Vanilla TypeScript SPA E2E Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Prove in a real browser that the packed npm artifact builds and runs a realistic Vanilla TypeScript SPA, including hashed ES-module and CSS asset references.
 
 **Architecture:** Extend the existing two-phase hash pipeline with file-type-specific, token-aware reference rewriting, then test it through a checked-in consumer fixture installed from `npm pack`. A Node test helper owns packing, isolated npm installation, the loopback static server, browser lifecycle, diagnostics, and cleanup.

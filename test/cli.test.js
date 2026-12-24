@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { createFixture, runCli } from './helpers/project.js';
+import { createFixture, projectRoot, runCli } from './helpers/project.js';
 
 test('help exits successfully without reading a source directory', () => {
-  const result = runCli(['--help'], { cwd: '/tmp' });
+  const result = runCli(['--help'], { cwd: tmpdir() });
 
   assert.equal(result.status, 0);
   assert.match(result.stdout, /Usage: (?:npx )?obf-minify-build/);
@@ -24,11 +25,14 @@ test('missing source exits with an actionable error', () => {
   assert.match(result.stderr, /Source directory does not exist/);
 });
 
-test('version prints the package version', () => {
-  const result = runCli(['--version'], { cwd: '/tmp' });
+test('version prints the package version', async () => {
+  const { version } = JSON.parse(
+    await readFile(path.join(projectRoot, 'package.json'), 'utf8'),
+  );
+  const result = runCli(['--version'], { cwd: tmpdir() });
 
   assert.equal(result.status, 0);
-  assert.match(result.stdout, /^0\.0\.4-rc\.4\s*$/);
+  assert.equal(result.stdout.trim(), version);
   assert.equal(result.stderr, '');
 });
 
@@ -56,6 +60,23 @@ test('CLI awaits a successful build with paths containing spaces', async t => {
   assert.equal(result.status, 0);
   assert.match(result.stdout, /Build complete/);
   assert.equal(await readFile(path.join(out, 'index.html'), 'utf8'), '<h1>CLI works</h1>');
+});
+
+test('--no-hash keeps file names and --no-hash-for keeps the listed ones', async t => {
+  const { src, out } = await createFixture(t, {
+    'app.js': 'navigator.serviceWorker.register("sw.js");',
+    'sw.js': 'self.ready = true;',
+  });
+
+  const hashed = runCli(['--src', src, '--out', out]);
+  assert.match(hashed.stderr, /app\.js: renamed files are still used.*sw\.js/);
+
+  const partly = runCli(['--src', src, '--out', out, '--no-hash-for', 'sw.js']);
+  assert.equal(partly.stderr, '');
+  assert.match((await readdir(out)).join(), /^app\.[a-f0-9]{8}\.js,sw\.js$/);
+
+  runCli(['--src', src, '--out', out, '--no-hash']);
+  assert.deepEqual((await readdir(out)).sort(), ['app.js', 'sw.js']);
 });
 
 test('--no-make remains accepted as a deprecated no-op', async t => {

@@ -5,7 +5,9 @@ import path from 'node:path';
 import test from 'node:test';
 import { createFixture, projectRoot } from './helpers/project.js';
 
-const hasMake = spawnSync('make', ['--version'], { encoding: 'utf8' }).status === 0;
+// Make cannot handle the spaces in the fixture paths on Windows.
+const hasMake = process.platform !== 'win32'
+  && spawnSync('make', ['--version'], { encoding: 'utf8' }).status === 0;
 
 test('Make delegates to the Node.js build engine', { skip: !hasMake }, async t => {
   const { root, src, out } = await createFixture(t, {

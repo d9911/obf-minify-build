@@ -1,189 +1,117 @@
+<div align="center">
+
+<img src="src/assets/favicon.svg" width="112" alt="">
+
 # obf-minify-build
 
-<p align="center">
-  Zero-runtime-dependency static frontend builds with TypeScript support,
-  conservative HTML/CSS minification, inlining, and content-hashed assets.
-</p>
+**English** · [Español](docs/README.es.md) · [한국어](docs/README.ko.md) · [Deutsch](docs/README.de.md) · [日本語](docs/README.ja.md) · [Português](docs/README.pt.md) · [Română](docs/README.ro.md) · [Українська](docs/README.uk.md) · [Русский](docs/README.ru.md)
 
-<p align="center">
-  <a href="https://www.npmjs.com/package/obf-minify-build"><img alt="npm version" src="https://img.shields.io/npm/v/obf-minify-build"></a>
-  <a href="./LICENSE"><img alt="GPL-3.0-only license" src="https://img.shields.io/badge/license-GPL--3.0--only-blue"></a>
-  <img alt="Node.js 18 or newer" src="https://img.shields.io/badge/node-%3E%3D18-339933">
-</p>
+<img alt="Node.js 18+" src="https://img.shields.io/badge/Node.js%2018%2B-5FA04E?style=for-the-badge&amp;logo=nodedotjs&amp;logoColor=white"> <img alt="JavaScript ESM" src="https://img.shields.io/badge/JavaScript%20ESM-F7DF1E?style=for-the-badge&amp;logo=javascript&amp;logoColor=black"> <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&amp;logo=typescript&amp;logoColor=white"> <img alt="0 dependencies" src="https://img.shields.io/badge/0%20dependencies-0B6B3F?style=for-the-badge"> <img alt="CLI + API" src="https://img.shields.io/badge/CLI%20%2B%20API-4B5563?style=for-the-badge">
 
-<p align="center">
-  <strong>English</strong> · <a href="./README.ru.md">Русский</a>
-</p>
+Builds a static site for publishing: compresses HTML, CSS and JavaScript, gives every file a hashed name and fixes all links to it. One command, no dependencies.
 
-> **Development status:** the cross-platform rewrite is being validated as
-> `0.0.4-rc.N`. The first stable release with this architecture will be `0.0.5`.
-> npm currently serves the version shown by the badge above.
+<a href="https://www.npmjs.com/package/obf-minify-build"><b>npm package</b></a> · <a href="docs/API.md">API</a> · <a href="docs/EXAMPLES.md">Examples</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="https://d9911.org/">Author’s site</a>
 
-## Why use it?
+[![npm](https://img.shields.io/npm/v/obf-minify-build?color=ce93d8)](https://www.npmjs.com/package/obf-minify-build) [![Check](https://github.com/d9911/obf-minify-build/actions/workflows/check.yml/badge.svg)](https://github.com/d9911/obf-minify-build/actions/workflows/check.yml) [![GPL v3](https://img.shields.io/badge/license-GPL%20v3-90caf9)](LICENSE)
 
-`obf-minify-build` turns a directory of static HTML, CSS, JavaScript, images, and
-other resources into a deployable build:
+<img src="docs/demo.gif" width="900" alt="The command builds a small site, the files get hashed names, and the code becomes shorter">
 
-- one Node.js engine for the CLI and JavaScript API;
-- Windows, macOS, and Linux support without required shell utilities;
-- no third-party runtime dependencies;
-- conservative HTML and CSS minification;
-- native JavaScript minification and safe basic obfuscation;
-- optional TypeScript compilation with automatic `.ts` preference;
-- optional local CSS and JavaScript inlining;
-- content hashes in CSS, JavaScript, and image filenames;
-- rewritten local HTML references;
-- an optional Makefile wrapper that calls the same Node.js engine.
+</div>
 
-## Install
+## What it can do
 
-Stable channel:
-
-```bash
-npm install --save-dev obf-minify-build
-```
-
-Release-candidate channel:
-
-```bash
-npm install --save-dev obf-minify-build@rc
-```
-
-Before a new RC is published, maintainers can test the current checkout:
-
-```bash
-npm pack
-npm install --save-dev ./obf-minify-build-0.0.4-rc.4.tgz
-```
+<table>
+<tr>
+<td width="33%" valign="top"><h3>🗜️ Compresses</h3>removes comments and spaces from HTML, CSS and JavaScript, including code inside the page</td>
+<td width="33%" valign="top"><h3>🔗 Hashes and links</h3><code>app.js</code> becomes <code>app.90dc6c31.js</code>, and links in HTML, CSS, imports and the web manifest follow</td>
+<td width="33%" valign="top"><h3>♻️ Honest cache</h3>when a file changes, the files that refer to it get new names too, so browsers never mix versions</td>
+</tr>
+<tr>
+<td width="33%" valign="top"><h3>🙈 Light obfuscation</h3>encodes strings and shortens local names</td>
+<td width="33%" valign="top"><h3>🟦 TypeScript</h3>compiles <code>.ts</code> files if TypeScript is installed in your project</td>
+<td width="33%" valign="top"><h3>📄 One file</h3>puts CSS and JavaScript inside the HTML when you ask for it</td>
+</tr>
+<tr>
+<td width="33%" valign="top"><h3>🛟 Careful</h3>code it cannot read safely stays as it was, and you see a warning</td>
+<td width="33%" valign="top"><h3>📦 No dependencies</h3>installs one package that needs only Node.js</td>
+<td width="33%" valign="top"><h3>🧰 Command and API</h3>works from the terminal, npm scripts and your own code</td>
+</tr>
+</table>
 
 ## Quick start
 
-Use this source structure:
-
-```text
-src/
-├── index.html
-├── css/
-│   └── app.css
-├── js/
-│   └── app.js
-└── assets/
-    └── logo.svg
-```
-
-Build it:
+You need Node.js 18 or newer. The site is in the <code>src</code> folder, the result goes to <code>dist</code>:
 
 ```bash
+npm install --save-dev obf-minify-build
 npx obf-minify-build --src src --out dist
 ```
 
-The build is written to `dist/`. Processed CSS, JavaScript, and supported images
-receive eight-character content hashes, and matching HTML references are updated.
+For every day, add the command to <code>package.json</code>:
 
-### Optional TypeScript
-
-Install TypeScript in projects that contain `.ts` input:
-
-```bash
-npm install --save-dev typescript
+```json
+{
+  "scripts": {
+    "build": "obf-minify-build --src src --out dist"
+  }
+}
 ```
 
-`js/app.ts` is compiled to `js/app.js`. If both `app.ts` and `app.js` exist,
-the `.ts` source wins. JavaScript-only projects do not need TypeScript. This
-release does not emit `.d.ts`, support `.tsx`, or replace full `tsc --noEmit`
-type checking.
+## Before and after
 
-## CLI
+A real result of the command above:
 
-```text
-Usage: obf-minify-build [options]
+```js
+// src/js/app.js
+import { price } from './price.js';
 
-Options:
-  --src <dir>                    Source directory (default: src)
-  --out <dir>                    Output directory (default: build)
-  --inline-css                   Inline local stylesheets into HTML
-  --inline-js                    Inline local scripts into HTML
-  --inline-all                   Inline local stylesheets and scripts
-  --generate-index               Generate index.html when no HTML exists
-  --skip-obfuscation             Deprecated compatibility option (no effect)
-  --skip-obfuscation-for <list>  Deprecated compatibility option (no effect)
-  --no-make                      Deprecated compatibility option (no effect)
-  --version, -v                  Show package version
-  --help, -h                     Show help
+// Adds the tax to the price
+function withTax(amount) {
+  const tax = amount * 0.21;
+  return amount + tax;
+}
+
+document.querySelector('#total').textContent = withTax(price);
 ```
 
-Examples:
-
-```bash
-# Default src/ → build/
-npx obf-minify-build
-
-# Custom directories
-npx obf-minify-build --src website --out public
-
-# Put local CSS and JavaScript inside each HTML document
-npx obf-minify-build --inline-all
-
+```js
+// dist/js/app.90dc6c31.js
+import{price}from'./price.a718d43f.js';function withTax(_a){const _b=_a*0.21;return _a+_b;}
+document.querySelector('\x23\x74\x6f\x74\x61\x6c').textContent=withTax(price);
 ```
 
-Unknown options, missing option values, invalid paths, and build failures return
-a non-zero exit code with an error on standard error.
+## Options
 
-## JavaScript API
+| Option | What it does |
+|---|---|
+| <code>--src &lt;dir&gt;</code> | folder with the source files, <code>src</code> by default |
+| <code>--out &lt;dir&gt;</code> | folder for the result, <code>build</code> by default; <b>it is deleted and created again on every build</b> |
+| <code>--inline-css</code> | put local styles inside the HTML |
+| <code>--inline-js</code> | put local scripts inside the HTML |
+| <code>--inline-all</code> | both at once |
+| <code>--generate-index</code> | create a simple <code>index.html</code> if there is no HTML |
+| <code>--no-hash</code> | keep all file names; needed for sites with a service worker |
+| <code>--no-hash-for &lt;list&gt;</code> | keep the names of files whose path contains one of the words, for example <code>sw.js,img/</code> |
+| <code>--skip-obfuscation</code> | only compress JavaScript, without encoding and renaming |
+| <code>--skip-obfuscation-for &lt;list&gt;</code> | the same for files whose path contains one of the words, for example <code>vendor,jquery</code> |
+| <code>--version, --help</code> | version and help |
 
-This package is ESM:
+## From your own code
 
 ```js
 import { build } from 'obf-minify-build';
 
-try {
-  const result = await build({
-    src: 'src',
-    out: 'dist',
-  });
+const result = await build({ src: 'src', out: 'dist' });
 
-  console.log(result.outputDir);
-  console.log(result.files);
-  console.log(result.manifest);
-  console.log(result.warnings);
-} catch (error) {
-  console.error(error.message);
-  process.exitCode = 1;
-}
+console.log(result.manifest); // { 'js/app.js': 'js/app.90dc6c31.js', … }
+console.log(result.warnings); // []
 ```
 
-`build()` returns a promise resolving to:
+All options are in the <a href="docs/API.md">API description</a>.
 
-```js
-{
-  sourceDir: '/absolute/path/to/src',
-  outputDir: '/absolute/path/to/dist',
-  files: {
-    html: 1,
-    css: 1,
-    js: 1,
-    assets: 1,
-    copied: 0
-  },
-  manifest: {
-    'css/app.css': 'css/app.a1b2c3d4.css',
-    'js/app.js': 'js/app.e5f6a7b8.js'
-  },
-  warnings: []
-}
-```
+## Settings
 
-## Dependency policy
-
-The published package has no production `dependencies`. TypeScript is an
-optional peer and is loaded only when selected `.ts` files exist. Development
-linters and tests are not installed for package consumers.
-
-## Native transform configuration
-
-The transformation engine is original project code and does not copy or vendor
-the removed third-party processors. Create `obfuscator.json` in the working
-directory to override its defaults:
+Put <code>obfuscator.json</code> next to your <code>package.json</code> if you want to switch something off. Everything is on by default:
 
 ```json
 {
@@ -194,87 +122,57 @@ directory to override its defaults:
 }
 ```
 
-Only these boolean options are accepted. JavaScript strings and proven local
-bindings may be transformed. Globals, properties, module names, directives, and
-ambiguous syntax are preserved. When safety cannot be established, the original
-file is emitted with a warning.
+## How much smaller
 
-## Optional Make wrapper
+Measured with version 0.0.5 on files from npm, before gzip:
 
-Make is not required. If it is already part of your workflow:
+| File | Before | <code>--skip-obfuscation</code> | Default |
+|---|---:|---:|---:|
+| jquery 4.1.0 | 259,071 B | 128,764 B (−50%) | 139,766 B (−46%) |
+| lodash 4.18.1 | 545,945 B | 149,234 B (−73%) | 148,848 B (−73%) |
+| d3 7.9.2 | 594,963 B | 420,848 B (−29%) | 484,648 B (−19%) |
+| bootstrap.css 5.3.9 | 280,620 B | 237,165 B (−15%) | 237,165 B (−15%) |
 
-```bash
-make all
-make all SRC_DIR=website BUILD_DIR=public
-make clean
-```
+Encoded strings take more space. A site with a lot of text can even become larger. If size matters more than obfuscation, use <code>--skip-obfuscation</code>.
 
-The Makefile delegates to the same Node.js CLI; it does not contain a separate
-build implementation.
+## Good to know
 
-## Real browser verification
+- Obfuscation only makes code harder to read. It does not protect it: never keep passwords or keys in a site.
+- Hashed names go to CSS, JS, PNG, JPG, GIF, SVG and WebP files. Paths written as plain strings, such as <code>fetch('img/a.png')</code> or <code>new Worker('w.js')</code>, are not changed, so such files will not be found. The build warns you about them; <code>--no-hash-for</code> keeps their names, and a site with a service worker needs <code>--no-hash</code>. JSON, fonts and other files keep their names.
+- TypeScript is compiled without type checking; run <code>tsc --noEmit</code> for that. <code>.tsx</code> is not supported, and imports need the <code>.js</code> ending.
+- Files with <code>eval</code>, <code>with</code> or decorators are published without compression, with a warning.
 
-The development test suite installs the exact archive created by `npm pack`
-into an isolated consumer project. It builds a multi-module Vanilla TypeScript
-SPA and opens the generated output in Chromium:
+## Development
 
 ```bash
-# Install the browser once for local development
-npx playwright install chromium
-
-# Pack, install, build, serve, and exercise the SPA
-npm run test:e2e
+git clone https://github.com/d9911/obf-minify-build.git
+cd obf-minify-build
+npm install
 ```
 
-The test checks static and dynamic ES-module imports, CSS `@import` and `url()`,
-hashed images, JSON loading, DOM events, `localStorage`, HTTP responses,
-uncaught page errors, and browser console errors. Playwright is a development
-dependency and is not a runtime dependency of the published package.
+| | |
+|---|---|
+| `npm test` | tests of the engine |
+| `npm run test:e2e` | a built application in a real browser; run <code>npx playwright install chromium</code> once |
+| `npm run lint` | code style |
+| `npm run build` | build of the demo page from <code>src/</code> |
 
-## Requirements and verified support
+More about the checks: <a href="docs/TESTING.md">docs/TESTING.md</a>. Something does not work: <a href="docs/TROUBLESHOOTING.md">docs/TROUBLESHOOTING.md</a>.
 
-- Node.js 18 or newer is the declared target.
-- Windows, macOS, and Linux are supported by the Node.js implementation.
-- Make is optional.
+## Structure
 
-The exact runtime matrix verified for a release is recorded in
-[Testing](./docs/TESTING.md). A platform or Node.js version is not considered
-verified until its automated tests pass.
+```text
+bin/              the command
+lib/              the engine: build() and the steps of a build
+lib/transform/    compression of HTML, CSS and JavaScript
+src/              demo page
+test/             tests
+docs/             documentation, translations of this page, archive
+.github/          checks on every push
+```
 
-## Security scope
+## Author and licence
 
-JavaScript receives conservative native minification and basic obfuscation, not
-strong protection. Minification, TypeScript compilation, and filename hashing
-are not security boundaries. Any code,
-credentials, or data sent to a browser can ultimately be inspected by the user.
-Never place secrets in frontend source code.
+© 2024–2026 <a href="https://d9911.org/">Denis Gutsuliak</a>. The project is distributed under the <a href="LICENSE">GNU GPL v3</a>.
 
-Content hashes are primarily cache-busting identifiers; they are not access
-control or tamper-proofing.
-
-## Troubleshooting
-
-- **`Source directory does not exist`** — check `--src` relative to the current
-  working directory.
-- **A local inline resource is missing** — the build finishes and reports the
-  unresolved reference in `warnings`.
-- **TypeScript peer is not installed** — run
-  `npm install --save-dev typescript`.
-- **Using `require()` fails** — the package is ESM; use `import` and `await`.
-
-See the full [troubleshooting guide](./docs/TROUBLESHOOTING.md).
-
-## Documentation
-
-- [API and configuration](./docs/README.md)
-- [Examples](./docs/EXAMPLES.md)
-- [Testing and release checks](./docs/TESTING.md)
-- [Troubleshooting](./docs/TROUBLESHOOTING.md)
-- [Changelog](./CHANGELOG.md)
-- [License](./LICENSE)
-- [npm package](https://www.npmjs.com/package/obf-minify-build)
-- [Issue tracker](https://github.com/denis991/obf-minify-build/issues)
-
-## License
-
-Licensed under [GNU GPL 3.0](./LICENSE).
+Found a problem? <a href="https://github.com/d9911/obf-minify-build/issues">Report it</a>.

@@ -84,6 +84,31 @@ test('JavaScript transform preserves ASI-sensitive line breaks', () => {
   assert.match(transformed.code, /return\n\{/);
 });
 
+test('JavaScript transform keeps the result of syntax that is easy to break', async () => {
+  const sources = {
+    'no semicolons': 'let a = 1\nlet b = 2\nglobalThis.result = a + b',
+    'comment between lines': 'let a = 1\n/* note */ let b = 2; globalThis.result = a + b',
+    'nested template': 'const x = 1; globalThis.result = `a ${x ? `b  c` : ""}  d`;',
+    'regex after a condition': 'let s = "a\'b"; if (s) /\'/.test(s); globalThis.result = s;',
+    'method on a number': 'globalThis.result = 1 .toFixed(1);',
+    'dollar name in a template': 'function f($el) { return `v:${$el}`; } globalThis.result = f(5);',
+    'method with a local name': 'function f(v) { return { v() { return 7; } }; } globalThis.result = f(1).v();',
+    'shadowed outer name': 'var g = 9; function f() { if (1) { let g = 1; g++; } return g; } globalThis.result = f();',
+    'pattern default': 'function f(v, o) { ({ v = 1 } = o); return v; } globalThis.result = f(0, { v: 5 });',
+  };
+
+  for (const [name, source] of Object.entries(sources)) {
+    const { code, warnings } = transformJavaScript(source, name, config);
+    assert.deepEqual(warnings, [], name);
+    assert.deepEqual(await evaluate(code), await evaluate(source), name);
+  }
+});
+
+test('JavaScript transform keeps dynamic import paths readable for hashing', () => {
+  const { code } = transformJavaScript('import("./page.js");', 'app.js', config);
+  assert.equal(code, 'import("./page.js");');
+});
+
 test('JavaScript transform falls back for eval, with, and unsupported decorators', () => {
   for (const source of [
     'eval("globalThis.result = 1")',

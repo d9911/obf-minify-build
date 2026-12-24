@@ -5,10 +5,10 @@ import test from 'node:test';
 import { chromium } from 'playwright';
 import {
   createPackedConsumer,
-  runConsumer,
-} from './helpers/packed-consumer.js';
-import { projectRoot } from './helpers/project.js';
-import { serveDirectory } from './helpers/static-server.js';
+  runInstalledCli,
+} from '../helpers/packed-consumer.js';
+import { projectRoot } from '../helpers/project.js';
+import { serveDirectory } from '../helpers/static-server.js';
 
 async function listFiles(root, directory = root) {
   const files = [];
@@ -30,9 +30,9 @@ test('packed package builds and runs a real TypeScript SPA', { timeout: 120_000 
     installTypeScript: true,
   });
 
-  assert.match(consumer.tarball, /obf-minify-build-0\.0\.4-rc\.4\.tgz$/);
-  const build = runConsumer(
-    consumer.cli,
+  assert.match(consumer.tarball, /obf-minify-build-\d+\.\d+\.\d+[\w.-]*\.tgz$/);
+  const build = runInstalledCli(
+    consumer.root,
     ['--src', 'src', '--out', 'dist'],
     { cwd: consumer.root, env: consumer.env },
   );

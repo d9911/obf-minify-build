@@ -33,8 +33,8 @@ body {
 }
 
 ::selection {
-  background: rgba(144, 202, 249, 0.28);
-  color: #ffffff;
+  background: rgb(144 202 249 / 28%);
+  color: #fff;
 }
 
 :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {

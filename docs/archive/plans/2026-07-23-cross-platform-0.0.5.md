@@ -1,7 +1,5 @@
 # obf-minify-build 0.0.5 Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Deliver a release-candidate package whose Node.js API and CLI perform the same complete cross-platform build, with Make as an optional wrapper and verified English/Russian documentation.
 
 **Architecture:** A single asynchronous pipeline in `lib/` validates paths, copies input, transforms HTML/CSS/JavaScript, hashes assets, rewrites references, and returns a structured result. `bin/cli.js` only parses arguments and invokes that API; `Makefile` only delegates to the CLI. Node's built-in test runner exercises the unpacked repository and an installed `npm pack` tarball.
