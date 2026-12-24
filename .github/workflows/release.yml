@@ -15,6 +15,7 @@ jobs:
   release:
     name: GitHub release
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: write
     steps:
@@ -46,6 +47,7 @@ jobs:
     name: npm
     needs: release
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: read
       id-token: write
@@ -70,6 +72,7 @@ jobs:
     name: GitHub Packages
     needs: release
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: read
       packages: write

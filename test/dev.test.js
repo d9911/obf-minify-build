@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
+import { once } from 'node:events';
 import { readFile, writeFile } from 'node:fs/promises';
 import { get } from 'node:http';
 import path from 'node:path';
@@ -25,6 +26,13 @@ function request(url, requestPath) {
       }));
     }).on('error', reject);
   });
+}
+
+async function stop(child) {
+  if (child.exitCode !== null || child.signalCode !== null) return;
+  const exited = once(child, 'exit');
+  child.kill();
+  await exited;
 }
 
 function waitForOutput(child, pattern) {
@@ -55,19 +63,21 @@ test('the local server shows only files of its folder', async t => {
     '../secret.txt': 'secret',
   });
   const { url, close } = await serveFolder({ root: src, port: 0 });
-  t.after(close);
+  try {
+    assert.match((await request(url, '/')).body, /Home/);
+    assert.match((await request(url, '/app.js?v=1')).type, /text\/javascript/);
+    assert.equal((await request(url, '/docs')).status, 302);
+    assert.match((await request(url, '/docs/')).body, /Docs/);
+    assert.equal((await request(url, '/missing.js')).status, 404);
+    for (const address of ['/../secret.txt', '/%2e%2e/secret.txt', '/%', '/a%00b']) {
+      assert.equal((await request(url, address)).status, 400, address);
+    }
 
-  assert.match((await request(url, '/')).body, /Home/);
-  assert.match((await request(url, '/app.js?v=1')).type, /text\/javascript/);
-  assert.equal((await request(url, '/docs')).status, 302);
-  assert.match((await request(url, '/docs/')).body, /Docs/);
-  assert.equal((await request(url, '/missing.js')).status, 404);
-  for (const address of ['/../secret.txt', '/%2e%2e/secret.txt', '/%', '/a%00b']) {
-    assert.equal((await request(url, address)).status, 400, address);
+    const port = Number(new URL(url).port);
+    await assert.rejects(serveFolder({ root: src, port }), /is busy.*--port/);
+  } finally {
+    await close();
   }
-
-  const port = Number(new URL(url).port);
-  await assert.rejects(serveFolder({ root: src, port }), /is busy.*--port/);
 });
 
 test('--serve builds again after a change and survives a broken file', async t => {
@@ -80,20 +90,24 @@ test('--serve builds again after a change and survives a broken file', async t =
     ],
     { cwd: root },
   );
-  t.after(() => child.kill());
 
-  const [, url] = await waitForOutput(child, /Open (\S+)[\s\S]*Waiting for changes/);
-  assert.match((await request(url, '/')).body, /First/);
+  // Windows cannot delete the folder of the test while the server runs in it.
+  try {
+    const [, url] = await waitForOutput(child, /Open (\S+)[\s\S]*Waiting for changes/);
+    assert.match((await request(url, '/')).body, /First/);
 
-  const failed = waitForOutput(child, /Error: index\.html: unterminated HTML tag/);
-  await writeFile(path.join(src, 'index.html'), '<h1 class="broken>');
-  await failed;
-  assert.match((await request(url, '/')).body, /First/);
+    const failed = waitForOutput(child, /Error: index\.html: unterminated HTML tag/);
+    await writeFile(path.join(src, 'index.html'), '<h1 class="broken>');
+    await failed;
+    assert.match((await request(url, '/')).body, /First/);
 
-  const built = waitForOutput(child, /HTML, CSS, JS:/);
-  await writeFile(path.join(src, 'index.html'), '<h1>Second page</h1>');
-  await built;
-  assert.match(await readFile(path.join(out, 'index.html'), 'utf8'), /Second/);
+    const built = waitForOutput(child, /HTML, CSS, JS:/);
+    await writeFile(path.join(src, 'index.html'), '<h1>Second page</h1>');
+    await built;
+    assert.match(await readFile(path.join(out, 'index.html'), 'utf8'), /Second/);
+  } finally {
+    await stop(child);
+  }
 });
 
 test('the port must be a real port number', () => {
@@ -124,7 +138,7 @@ async function occupyPort(t) {
     const server = require('node:http').createServer();
     server.listen(0, '127.0.0.1', () => console.log('port ' + server.address().port));
   `]);
-  t.after(() => child.kill());
+  t.after(() => stop(child));
   const [, port] = await waitForOutput(child, /port (\d+)/);
   return { child, port: Number(port) };
 }

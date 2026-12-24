@@ -25,7 +25,7 @@ export async function createFixture(t, files = {}) {
 
   t.after(async () => {
     const { rm } = await import('node:fs/promises');
-    await rm(root, { recursive: true, force: true });
+    await rm(root, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
   });
 
   return { root, src, out };
