@@ -135,6 +135,6 @@ npm 패키지에는 자체 코드만 들어 있습니다. 위 도구는 개발�
 
 ## ⚖️ 제작자와 라이선스
 
-© 2024–2026 <a href="https://d9911.org/">Denis Gutsuliak</a>. 이 프로젝트는 <a href="../LICENSE">GNU GPL v3</a>로 배포됩니다.
+© 2024–2027 <a href="https://d9911.org/">Denis Gutsuliak</a>. 이 프로젝트는 <a href="../LICENSE">GNU GPL v3</a>로 배포됩니다.
 
 <a href="../LICENSE"><img alt="License GPL v3" src="https://img.shields.io/badge/License%20GPL%20v3-A42E2B?style=for-the-badge&amp;logo=gnu&amp;logoColor=white"></a> <a href="../src/fonts"><img alt="Fonts SIL OFL 1.1" src="https://img.shields.io/badge/Fonts%20SIL%20OFL%201.1-4B5563?style=for-the-badge&amp;logo=googlefonts&amp;logoColor=white"></a> <a href="https://d9911.org/"><img alt="Author d9911.org" src="https://img.shields.io/badge/Author%20d9911.org-182132?style=for-the-badge"></a> <a href="https://github.com/d9911/obf-minify-build/issues/new/choose"><img alt="Report a problem" src="https://img.shields.io/badge/Report%20a%20problem-8B3B9B?style=for-the-badge&amp;logo=github&amp;logoColor=white"></a>
